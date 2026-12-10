@@ -11,13 +11,12 @@ var fotos = [
     "https://images.unsplash.com/photo-1552847335-9cc3a32ea986?w=800",
     "https://images.unsplash.com/photo-1667802790725-c9ad3b988bc4?w=800",
     "https://images.unsplash.com/photo-1721441905204-ea1b56b9d7d3?w=800",
-    "https://images.unsplash.com/photo-1544928938-6852c1925194?w=800",
-    "https://images.unsplash.com/photo-1666558889375-798fa96b559a?w=800"
+    "https://images.unsplash.com/photo-1544928938-6852c1925194?w=800"
 ];
 
 // Criar uma atividade
 
-function atividade(titulo, categoria, ano, escola, foto, competencias, descricao, formato, data) {
+function atividade(titulo, categoria, ano, escola, foto, competencias, descricao, formato) {
     return {
         titulo: titulo,
         categoria: categoria,
@@ -26,125 +25,101 @@ function atividade(titulo, categoria, ano, escola, foto, competencias, descricao
         foto: fotos[foto],
         competencias: competencias,
         descricao: descricao,
-        formato: formato,
-        data: data
+        formato: formato
     };
 }
 
-// Lista de atividades
+// Lista das 20 atividades
 
 var atividades = [
+
+    // 2026 — 9 atividades
+
     atividade("International Women's Day", "cultura", 2026, universidade, 0,
         ["communication", "global-intercultural-competence", "cognitive-flexibility"],
-        "This shared celebration highlighted women's achievements, equality and inclusive participation across the EUNICE university community.", "In person", "2026"),
+        "This shared celebration highlighted women's achievements, equality and inclusive participation across the EUNICE university community.", "In person"),
 
     atividade("Football Tournament", "desporto", 2026, "UMONS", 6,
         ["teamworking", "self-management", "communication"],
-        "Students connected through friendly football competition, active participation and team spirit within the wider EUNICE community.", "In person", "2026"),
+        "Students connected through friendly football competition, active participation and team spirit within the wider EUNICE community.", "In person"),
 
     atividade("Celebration of Earth Day", "voluntariado", 2026, universidade, 2,
         ["global-intercultural-competence", "teamworking", "self-management"],
-        "This collaborative Earth Day initiative raised environmental awareness and encouraged responsible action and sustainable choices throughout the EUNICE alliance.", "In person", "2026"),
+        "This collaborative Earth Day initiative raised environmental awareness and encouraged responsible action and sustainable choices throughout the EUNICE alliance.", "In person"),
 
     atividade("EUNICE Odyssey", "jogos", 2026, universidade, 4,
         ["problem-solving", "teamworking", "communication"],
-        "This interactive alliance-wide journey brought students together to tackle challenges, explore new perspectives and collaborate across university communities.", "In person", "2026"),
+        "This interactive alliance-wide journey brought students together to tackle challenges, explore new perspectives and collaborate across university communities.", "In person"),
 
     atividade("Palio 2026", "desporto", 2026, universidade, 1,
         ["teamworking", "communication", "global-intercultural-competence"],
-        "This spirited university tradition brought students together through friendly competition, shared identity and intercultural exchange.", "In person", "2026"),
+        "This spirited university tradition brought students together through friendly competition, shared identity and intercultural exchange.", "In person"),
 
     atividade("EUNICE Running Day", "desporto", 2026, universidade, 1,
         ["self-management", "teamworking", "global-intercultural-competence"],
-        "This community running initiative promoted movement, wellbeing and connection among students across the EUNICE alliance.", "In person", "2026"),
+        "This community running initiative promoted movement, wellbeing and connection among students across the EUNICE alliance.", "In person"),
 
     atividade("EUNICE Playlist", "musica", 2026, universidade, 3,
         ["cognitive-flexibility", "communication", "global-intercultural-competence"],
-        "Students shared meaningful music and explored different cultures.", "In person", "2026"),
+        "Students shared meaningful music and explored different cultures.", "In person"),
 
     atividade("Volunteering Camp — Green Makers", "voluntariado", 2026, universidade, 7,
         ["global-intercultural-competence", "teamworking", "self-management"],
-        "Students developed sustainable community projects.", "In person", "2026"),
+        "Students developed sustainable community projects.", "In person"),
 
     atividade("Volunteering Camp — Community Action", "voluntariado", 2026, universidade, 2,
         ["teamworking", "global-intercultural-competence", "communication"],
-        "Students participated in local volunteering projects.", "In person", "2026"),
+        "Students participated in local volunteering projects.", "In person"),
 
-    atividade("Week of Languages", "cultura", 2026, universidade, 0,
-        ["global-intercultural-competence", "communication", "cognitive-flexibility"],
-        "Celebrating languages and cultural exchange.", "In person", "2026"),
-
-    atividade("World Food Day", "cultura", 2026, universidade, 0,
-        ["communication", "global-intercultural-competence", "problem-solving"],
-        "Exploring food, culture and sustainability.", "In person", "2026"),
-
-    atividade("E-Sports", "jogos", 2026, universidade, 4,
-        ["digital-competence", "technical-competence", "teamworking", "problem-solving"],
-        "Online gaming and friendly competition.", "Online", "2026"),
-
-    atividade("Alliance Games 2026", "desporto", 2026, universidade, 1,
-        ["teamworking", "self-management", "communication"],
-        "Sporting challenges between EUNICE students.", "In person", "2026"),
-
-    atividade("International Day of People with Disabilities", "ciencia", 2026, universidade, 5,
-        ["global-intercultural-competence", "communication", "technical-competence", "problem-solving"],
-        "Promoting accessibility and inclusion.", "In person", "2026"),
+    // 2025 — 8 atividades
 
     atividade("Alliance Games 2025", "desporto", 2025, universidade, 1,
         ["teamworking", "communication", "self-management"],
-        "Students participated in sporting competitions.", "In person", "2025"),
+        "Students participated in sporting competitions.", "In person"),
 
     atividade("EUNICE and Music Concert", "musica", 2025, universidade, 3,
         ["cognitive-flexibility", "teamworking", "communication"],
-        "Celebrating music and cultural exchange.", "In person", "2025"),
+        "Celebrating music and cultural exchange.", "In person"),
 
     atividade("EUNICE On Route — Escape Room", "jogos", 2025, universidade, 4,
         ["problem-solving", "teamworking", "communication"],
-        "Teams solved clues and challenges together.", "In person", "2025"),
+        "Teams solved clues and challenges together.", "In person"),
 
     atividade("Day of Languages", "cultura", 2025, universidade, 0,
         ["global-intercultural-competence", "communication", "cognitive-flexibility"],
-        "Discovering languages and different cultures.", "In person", "2025"),
+        "Discovering languages and different cultures.", "In person"),
 
     atividade("E-Chess", "jogos", 2025, universidade, 4,
         ["problem-solving", "digital-competence", "communication"],
-        "Online chess matches between students.", "Online", "2025"),
+        "Online chess matches between students.", "Online"),
 
     atividade("Wall of Femme 2025", "cultura", 2025, universidade, 0,
         ["cognitive-flexibility", "communication", "global-intercultural-competence"],
-        "Promoting women's perspectives and creative expression.", "In person", "2025"),
+        "Promoting women's perspectives and creative expression.", "In person"),
 
     atividade("Volunteering Camp 2025", "voluntariado", 2025, universidade, 2,
         ["global-intercultural-competence", "self-management", "teamworking"],
-        "Students worked together on community projects.", "In person", "2025"),
+        "Students worked together on community projects.", "In person"),
 
     atividade("Palio 2025", "desporto", 2025, universidade, 1,
         ["teamworking", "communication", "global-intercultural-competence"],
-        "Friendly university sporting competition.", "In person", "2025"),
+        "Friendly university sporting competition.", "In person"),
+
+    // 2024 — 2 atividades
 
     atividade("Virtual Escape Room 2024", "jogos", 2024, universidade, 4,
         ["problem-solving", "teamworking", "digital-competence"],
-        "Students solved virtual challenges together.", "Online", "2024"),
+        "Students solved virtual challenges together.", "Online"),
 
     atividade("Alliance Games 2024", "desporto", 2024, universidade, 1,
         ["teamworking", "communication", "self-management"],
-        "International sporting activities.", "In person", "2024"),
+        "International sporting activities.", "In person"),
+
+    // 2023 — 1 atividade
 
     atividade("EUNICE Week", "ciencia", 2023, universidade, 5,
         ["communication", "cognitive-flexibility", "global-intercultural-competence"],
-        "A week of cultural and educational activities.", "In person", "2023"),
-
-    atividade("E-Chess Tournament", "jogos", 2023, universidade, 4,
-        ["problem-solving", "digital-competence", "communication"],
-        "International online chess competition.", "Online", "2023"),
-
-    atividade("Film Club", "cultura", 2024, "UC", 0,
-        ["problem-solving", "communication", "cognitive-flexibility"],
-        "European films and student discussions.", "In person", "Monthly · 2024/25"),
-
-    atividade("Entrepreneurship Week", "ciencia", 2024, "PUT", 8,
-        ["self-management", "cognitive-flexibility", "digital-competence", "technical-competence"],
-        "Developing creative business ideas and projects.", "In person", "7–11 October 2024")
+        "A week of cultural and educational activities.", "In person")
 ];
 
 // Categorias
@@ -183,7 +158,7 @@ var categoriaSelecionada = "";
 var limite = 6;
 var botaoAnterior = null;
 
-// Filtros
+// Filtrar por ano
 
 function escolherAno(ano) {
     if (ano == 0) {
@@ -195,10 +170,14 @@ function escolherAno(ano) {
     reiniciarLista();
 }
 
+// Filtrar por categoria
+
 function escolherCategoria(categoria) {
     categoriaSelecionada = categoria;
     reiniciarLista();
 }
+
+// Reiniciar lista
 
 function reiniciarLista() {
     limite = 6;
@@ -206,12 +185,14 @@ function reiniciarLista() {
     atualizarAtividades();
 }
 
+// Mostrar mais seis atividades
+
 function mostrarMais() {
     limite = limite + 6;
     atualizarAtividades();
 }
 
-// Ordenação
+// Ordenar atividades
 
 function compararAtividades(a, b) {
     var ordem = document.getElementById("sort").value;
@@ -238,6 +219,7 @@ function criarEtiquetas(a) {
 
     for (var i = 0; i < a.competencias.length; i++) {
         var chave = a.competencias[i];
+
         etiquetas += '<li class="' + chave + '">' +
             competencias[chave] + '</li>';
     }
@@ -245,7 +227,7 @@ function criarEtiquetas(a) {
     return etiquetas;
 }
 
-// Criar cartão
+// Criar cartão de uma atividade
 
 function criarCartao(a, indice) {
     return '<article class="activity-card" onclick="abrirDetalhes(' + indice + ')">' +
@@ -256,7 +238,7 @@ function criarCartao(a, indice) {
         '<p class="card-category">' + categorias[a.categoria] + '</p>' +
         '<h2><button class="card-title" id="cartao-' + indice + '">' +
         a.titulo + '</button></h2>' +
-        '<p class="card-date">' + a.data + ' · ' + a.formato + '</p>' +
+        '<p class="card-date">' + a.ano + ' · ' + a.formato + '</p>' +
         '<p class="card-university">' + a.universidade + '</p>' +
         '<ul class="card-tags">' + criarEtiquetas(a) + '</ul>' +
         '</div></article>';
@@ -276,7 +258,7 @@ function abrirDetalhes(indice) {
     document.getElementById("detail-title").innerHTML = a.titulo;
 
     document.getElementById("detail-meta").innerHTML =
-        a.data + " · " + a.formato + " · " + a.universidade;
+        a.ano + " · " + a.formato + " · " + a.universidade;
 
     document.getElementById("detail-description").innerHTML =
         a.descricao;
@@ -334,6 +316,8 @@ function atualizarAtividades() {
     var total = 0;
     var todosAnos = true;
 
+    // Atualizar botões dos anos
+
     for (var i = 0; i < 4; i++) {
         var botao = document.getElementById("year-" + (2023 + i));
         botao.className = "";
@@ -387,6 +371,7 @@ function atualizarAtividades() {
         var botao = document.getElementById("category-" + categoria);
 
         document.getElementById("count-" + categoria).innerHTML = contagens[i];
+
         botao.className = "";
 
         if (categoriaSelecionada == categoria) {
@@ -394,7 +379,7 @@ function atualizarAtividades() {
         }
     }
 
-    // Apresentar os cartões
+    // Ordenar e apresentar cartões
 
     resultados.sort(compararAtividades);
 
@@ -403,6 +388,7 @@ function atualizarAtividades() {
 
     for (var i = 0; i < resultados.length && i < limite; i++) {
         var indice = atividades.indexOf(resultados[i]);
+
         html += criarCartao(resultados[i], indice);
         quantidade++;
     }
