@@ -1,5 +1,5 @@
 
-// Dados comuns
+// Dados comuns das atividades
 
 var universidade = "EUNICE partner university";
 
@@ -29,11 +29,11 @@ function atividade(titulo, categoria, ano, escola, foto, competencias, descricao
     };
 }
 
-// Lista das 20 atividades
+// Lista das atividades
 
 var atividades = [
 
-    // 2026 — 9 atividades
+    // Atividades de 2026
 
     atividade("International Women's Day", "cultura", 2026, universidade, 0,
         ["communication", "global-intercultural-competence", "cognitive-flexibility"],
@@ -71,7 +71,7 @@ var atividades = [
         ["teamworking", "global-intercultural-competence", "communication"],
         "Students participated in local volunteering projects.", "In person"),
 
-    // 2025 — 8 atividades
+    // Atividades de 2025
 
     atividade("Alliance Games 2025", "desporto", 2025, universidade, 1,
         ["teamworking", "communication", "self-management"],
@@ -105,7 +105,7 @@ var atividades = [
         ["teamworking", "communication", "global-intercultural-competence"],
         "Friendly university sporting competition.", "In person"),
 
-    // 2024 — 2 atividades
+    // Atividades de 2024
 
     atividade("Virtual Escape Room 2024", "jogos", 2024, universidade, 4,
         ["problem-solving", "teamworking", "digital-competence"],
@@ -115,7 +115,7 @@ var atividades = [
         ["teamworking", "communication", "self-management"],
         "International sporting activities.", "In person"),
 
-    // 2023 — 1 atividade
+    // Atividades de 2023
 
     atividade("EUNICE Week", "ciencia", 2023, universidade, 5,
         ["communication", "cognitive-flexibility", "global-intercultural-competence"],
@@ -151,14 +151,13 @@ var competencias = {
     "technical-competence": "Technical competency"
 };
 
-// Estado inicial
+// Estado inicial dos filtros
 
 var anosSelecionados = [false, false, false, false];
 var categoriaSelecionada = "";
 var limite = 6;
-var botaoAnterior = null;
 
-// Filtrar por ano
+// Selecionar ano
 
 function escolherAno(ano) {
     if (ano == 0) {
@@ -170,7 +169,7 @@ function escolherAno(ano) {
     reiniciarLista();
 }
 
-// Filtrar por categoria
+// Selecionar categoria
 
 function escolherCategoria(categoria) {
     categoriaSelecionada = categoria;
@@ -185,7 +184,7 @@ function reiniciarLista() {
     atualizarAtividades();
 }
 
-// Mostrar mais seis atividades
+// Mostrar mais atividades
 
 function mostrarMais() {
     limite = limite + 6;
@@ -198,14 +197,26 @@ function compararAtividades(a, b) {
     var ordem = document.getElementById("sort").value;
 
     if (ordem == "az") {
-        if (a.titulo.toLowerCase() < b.titulo.toLowerCase()) return -1;
-        if (a.titulo.toLowerCase() > b.titulo.toLowerCase()) return 1;
+        if (a.titulo.toLowerCase() < b.titulo.toLowerCase()) {
+            return -1;
+        }
+
+        if (a.titulo.toLowerCase() > b.titulo.toLowerCase()) {
+            return 1;
+        }
+
         return 0;
     }
 
     if (ordem == "za") {
-        if (a.titulo.toLowerCase() > b.titulo.toLowerCase()) return -1;
-        if (a.titulo.toLowerCase() < b.titulo.toLowerCase()) return 1;
+        if (a.titulo.toLowerCase() > b.titulo.toLowerCase()) {
+            return -1;
+        }
+
+        if (a.titulo.toLowerCase() < b.titulo.toLowerCase()) {
+            return 1;
+        }
+
         return 0;
     }
 
@@ -220,7 +231,7 @@ function criarEtiquetas(a) {
     for (var i = 0; i < a.competencias.length; i++) {
         var chave = a.competencias[i];
 
-        etiquetas += '<li class="' + chave + '">' +
+        etiquetas = etiquetas + '<li class="' + chave + '">' +
             competencias[chave] + '</li>';
     }
 
@@ -236,8 +247,7 @@ function criarCartao(a, indice) {
         '</div>' +
         '<div class="card-content">' +
         '<p class="card-category">' + categorias[a.categoria] + '</p>' +
-        '<h2><button class="card-title" id="cartao-' + indice + '">' +
-        a.titulo + '</button></h2>' +
+        '<h2><button class="card-title">' + a.titulo + '</button></h2>' +
         '<p class="card-date">' + a.ano + ' · ' + a.formato + '</p>' +
         '<p class="card-university">' + a.universidade + '</p>' +
         '<ul class="card-tags">' + criarEtiquetas(a) + '</ul>' +
@@ -267,47 +277,15 @@ function abrirDetalhes(indice) {
         criarEtiquetas(a);
 
     document.getElementById("activity-detail").style.display = "flex";
-
-    document.body.style.overflow = "hidden";
-
-    botaoAnterior = document.getElementById("cartao-" + indice);
-    document.getElementById("close-detail").focus();
 }
 
 // Fechar popup
 
 function fecharDetalhes() {
     document.getElementById("activity-detail").style.display = "none";
-    document.body.style.overflow = "";
-
-    if (botaoAnterior != null) {
-        botaoAnterior.focus();
-        botaoAnterior = null;
-    }
 }
 
-// Fechar ao clicar no fundo
-
-function clicarFundo(evento) {
-    if (evento.target == document.getElementById("activity-detail")) {
-        fecharDetalhes();
-    }
-}
-
-// Controlar o teclado no popup
-
-function teclaPopup(evento) {
-    if (evento.key == "Escape") {
-        fecharDetalhes();
-    }
-
-    if (evento.key == "Tab") {
-        evento.preventDefault();
-        document.getElementById("close-detail").focus();
-    }
-}
-
-// Atualizar as atividades
+// Atualizar atividades
 
 function atualizarAtividades() {
     var texto = document.getElementById("search").value.toLowerCase();
@@ -316,7 +294,7 @@ function atualizarAtividades() {
     var total = 0;
     var todosAnos = true;
 
-    // Atualizar botões dos anos
+    // Atualizar os botões dos anos
 
     for (var i = 0; i < 4; i++) {
         var botao = document.getElementById("year-" + (2023 + i));
@@ -357,7 +335,7 @@ function atualizarAtividades() {
         }
     }
 
-    // Atualizar números das categorias
+    // Atualizar os números das categorias
 
     document.getElementById("count-all").innerHTML = total;
     document.getElementById("all-categories").className = "";
@@ -379,9 +357,11 @@ function atualizarAtividades() {
         }
     }
 
-    // Ordenar e apresentar cartões
+    // Ordenar os resultados
 
     resultados.sort(compararAtividades);
+
+    // Apresentar os cartões
 
     var html = "";
     var quantidade = 0;
@@ -389,7 +369,7 @@ function atualizarAtividades() {
     for (var i = 0; i < resultados.length && i < limite; i++) {
         var indice = atividades.indexOf(resultados[i]);
 
-        html += criarCartao(resultados[i], indice);
+        html = html + criarCartao(resultados[i], indice);
         quantidade++;
     }
 
@@ -404,6 +384,8 @@ function atualizarAtividades() {
 
     document.getElementById("visible-count").innerHTML =
         "Showing " + quantidade + " of " + resultados.length;
+
+    // Mostrar ou esconder elementos
 
     document.getElementById("empty").style.display = "none";
     document.getElementById("load-more").style.display = "none";
@@ -429,6 +411,6 @@ function abrirMenu() {
     }
 }
 
-// Apresentar as primeiras seis atividades
+// Apresentar atividades quando a página abre
 
 atualizarAtividades();

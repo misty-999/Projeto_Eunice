@@ -12,13 +12,17 @@
 <body id="topo">
 
     <!-- Cabeçalho -->
+
     <header class="header">
         <div class="container header-content">
+
             <a href="../Pagina_Inicial/index.html">
                 <img class="logo" src="../Imagens/EUNICE.png" alt="EUNICE">
             </a>
 
-            <button type="button" class="menu-button" onclick="abrirMenu()">Menu</button>
+            <button type="button" class="menu-button" onclick="abrirMenu()">
+                Menu
+            </button>
 
             <nav class="main-nav" id="main-nav">
                 <a href="../Pagina_Inicial/index.html">Home</a>
@@ -27,32 +31,53 @@
                 <a href="../Storys/storys.html">Student Stories</a>
                 <a href="../Find_Activities/find_activities.html">Find Activities for You</a>
             </nav>
+
         </div>
     </header>
 
     <!-- Conteúdo principal -->
+
     <main class="container activities">
 
         <h1>Activities</h1>
 
         <!-- Pesquisa e filtros -->
+
         <section class="filter-panel">
+
             <div class="filter-top">
 
                 <div class="search">
-                    <input type="search" id="search"
+                    <input type="search"
+                           id="search"
                            placeholder="Search"
                            aria-label="Search activities"
                            oninput="reiniciarLista()">
                 </div>
 
                 <div class="filters">
+
                     <button type="button" id="all-years" class="active"
-                            onclick="escolherAno(0)">All years</button>
-                    <button type="button" id="year-2023" onclick="escolherAno(2023)">2023</button>
-                    <button type="button" id="year-2024" onclick="escolherAno(2024)">2024</button>
-                    <button type="button" id="year-2025" onclick="escolherAno(2025)">2025</button>
-                    <button type="button" id="year-2026" onclick="escolherAno(2026)">2026</button>
+                            onclick="escolherAno(0)">
+                        All years
+                    </button>
+
+                    <button type="button" id="year-2023" onclick="escolherAno(2023)">
+                        2023
+                    </button>
+
+                    <button type="button" id="year-2024" onclick="escolherAno(2024)">
+                        2024
+                    </button>
+
+                    <button type="button" id="year-2025" onclick="escolherAno(2025)">
+                        2025
+                    </button>
+
+                    <button type="button" id="year-2026" onclick="escolherAno(2026)">
+                        2026
+                    </button>
+
                 </div>
 
             </div>
@@ -104,10 +129,13 @@
                 </button>
 
             </div>
+
         </section>
 
         <!-- Resultados e ordenação -->
+
         <div class="results-bar">
+
             <p id="results-count"></p>
 
             <select id="sort" aria-label="Sort activities" onchange="reiniciarLista()">
@@ -115,6 +143,7 @@
                 <option value="az">Alphabetical A-Z</option>
                 <option value="za">Alphabetical Z-A</option>
             </select>
+
         </div>
 
         <p id="empty" class="empty" style="display: none;">
@@ -122,38 +151,40 @@
         </p>
 
         <!-- Cartões das atividades -->
+
         <div id="cards" class="cards"></div>
 
+        <!-- Mostrar mais -->
+
         <div id="load-more" class="load-more">
+
             <p id="visible-count"></p>
 
             <button type="button" class="pill" onclick="mostrarMais()">
                 Show more
             </button>
+
         </div>
 
     </main>
 
     <!-- Popup da atividade -->
-    <div id="activity-detail" class="popup"
-         style="display: none;"
-         onclick="clicarFundo(event)"
-         onkeydown="teclaPopup(event)">
+
+    <div id="activity-detail" class="popup" style="display: none;">
 
         <section class="popup-content" role="dialog"
-                 aria-modal="true" aria-labelledby="detail-title">
+                 aria-labelledby="detail-title">
 
-            <button type="button" id="close-detail" class="popup-close"
+            <button type="button" class="popup-close"
                     onclick="fecharDetalhes()"
                     aria-label="Close details">
                 &times;
             </button>
 
-            <!-- Fotografia (src provisório, o JavaScript troca-o) -->
+            <!-- src provisório, o JavaScript troca-o pela fotografia da atividade -->
             <img id="detail-photo" class="popup-photo" alt=""
                  src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
 
-            <!-- Informação da atividade -->
             <div class="popup-info">
 
                 <p id="detail-category" class="card-category"></p>
@@ -175,12 +206,16 @@
     </div>
 
     <!-- Rodapé -->
+
     <footer class="footer">
+
         <div class="container">
 
             <div class="partner-logos">
+
                 <img src="https://robe-dahlia-53962856.figma.site/brand/eunice-partner-logos-official.png"
                      alt="EUNICE partner universities">
+
             </div>
 
             <div class="footer-columns">
@@ -190,6 +225,7 @@
                 </a>
 
                 <nav class="footer-nav">
+
                     <h2>Explore</h2>
 
                     <a href="../Pagina_Inicial/index.html">Home</a>
@@ -197,38 +233,68 @@
                     <a href="../Competencias/competencias.html">Competencies</a>
                     <a href="../Storys/storys.html">Student Stories</a>
                     <a href="../Find_Activities/find_activities.html">Find Activities for You</a>
+
                 </nav>
 
                 <div class="footer-funding">
 
                     <div class="funding-title">
+
                         <img src="https://flagcdn.com/w80/eu.png"
-                             width="64" height="42" alt="European Union">
+                             width="64" height="42"
+                             alt="European Union">
 
                         <div>
                             <strong>Co-funded by the European Union</strong>
                             <p>Erasmus+ European Universities Initiative</p>
                         </div>
+
                     </div>
 
                     <div class="footer-social">
-                        <a class="pill" href="https://eunice-university.eu/">eunice-university.eu</a>
-                        <a class="pill" href="https://www.facebook.com/Eunice-European-University-101749955266529">Facebook</a>
-                        <a class="pill" href="https://www.linkedin.com/company/74565706/">LinkedIn</a>
-                        <a class="pill" href="https://www.youtube.com/channel/UCXmj6Fg2Nev0Y12MbtcvFqg">YouTube</a>
-                        <a class="pill" href="https://www.instagram.com/eunice_uni_/">Instagram</a>
-                        <a class="pill" href="https://eunice-university.eu/feed/rss/">RSS</a>
+
+                        <a class="pill" href="https://eunice-university.eu/">
+                            eunice-university.eu
+                        </a>
+
+                        <a class="pill" href="https://www.facebook.com/Eunice-European-University-101749955266529">
+                            Facebook
+                        </a>
+
+                        <a class="pill" href="https://www.linkedin.com/company/74565706/">
+                            LinkedIn
+                        </a>
+
+                        <a class="pill" href="https://www.youtube.com/channel/UCXmj6Fg2Nev0Y12MbtcvFqg">
+                            YouTube
+                        </a>
+
+                        <a class="pill" href="https://www.instagram.com/eunice_uni_/">
+                            Instagram
+                        </a>
+
+                        <a class="pill" href="https://eunice-university.eu/feed/rss/">
+                            RSS
+                        </a>
+
                     </div>
 
                 </div>
+
             </div>
 
             <div class="footer-bottom">
+
                 <small>&copy; 2026 EUNICE European University</small>
-                <a class="pill" href="#topo"> Back to top</a>
+
+                <a class="pill" href="#topo">
+                    Back to top
+                </a>
+
             </div>
 
         </div>
+
     </footer>
 
 </body>
