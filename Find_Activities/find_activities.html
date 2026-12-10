@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Answer a short quiz and find the EUNICE activities that match you.">
+    <title>Find Activities for You | EUNICE</title>
+    <link rel="stylesheet" href="find_activities.css">
+    <script src="find.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Voltar à página inicial -->
+
+    <header>
+        <a class="back-home" href="../Pagina_Inicial/index.html">
+            &larr; Back to Home
+        </a>
+    </header>
+
+    <main>
+
+        <!-- Questionário -->
+
+        <section id="quiz">
+
+            <!-- Barra de progresso -->
+
+            <div class="progress-bar">
+
+                <div id="progress-fill" class="progress-fill"></div>
+
+                <div id="step-0" class="step current">&#10148;</div>
+                <div id="step-1" class="step"></div>
+                <div id="step-2" class="step"></div>
+                <div id="step-3" class="step"></div>
+                <div id="step-4" class="step"></div>
+                <div id="step-5" class="step"></div>
+
+            </div>
+
+            <!-- Pergunta atual -->
+
+            <div class="question-box">
+
+                <h1 id="question">
+                    Do you enjoy challenges and competitions?
+                </h1>
+
+                <div class="answer-buttons">
+
+                    <button type="button" onclick="responder(false)">
+                        No
+                    </button>
+
+                    <button type="button" onclick="responder(true)">
+                        Yes
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Resultado do questionário -->
+
+        <section id="result" style="display: none;">
+
+            <div class="final-progress">
+                <span>&#10148;</span>
+            </div>
+
+            <div class="match">
+
+                <div id="match-icon" class="match-icon"></div>
+
+                <div class="match-content">
+
+                    <p class="match-label">Your EUNICE match</p>
+
+                    <!-- Texto provisório, o JavaScript substitui-o -->
+                    <h1 id="match-title">Your match</h1>
+
+                    <p id="match-description"></p>
+
+                    <button type="button" class="retake-button" onclick="reiniciar()">
+                        &#8635; Retake Quiz
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Atividades recomendadas -->
+
+            <section class="recommendations">
+
+                <p class="recommended-label">
+                    Recommended for you
+                </p>
+
+                <div class="recommendations-header">
+
+                    <h2>Activities to explore</h2>
+
+                    <a class="view-button"
+                       href="../Activities/atividades.html">
+                        View all activities &rarr;
+                    </a>
+
+                </div>
+
+                <div id="recommended-cards" class="cards"></div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
