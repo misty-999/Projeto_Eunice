@@ -1,199 +1,318 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>EUNICE Activities Portfolio</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="java.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Explore a collection of completed activities, events and experiences from across Europe.">
+    <title>EUNICE Activities Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="java.js" defer></script>
 </head>
-<body>
-  <header class="header">
-    <div class="container header-content">
-      <a href="index.html">
-        <img class="logo" src="/Imagens/EUNICE.png" alt="EUNICE home">
-      </a>
 
-      <button class="menu-button" id="menu-button" type="button"
-              aria-controls="home-nav" aria-expanded="false" hidden>
-        Menu
-      </button>
+<body id="topo">
 
-      <nav class="home-nav" id="home-nav" aria-label="Main navigation">
-        <a href="index.html" aria-current="page">Home</a>
-        <a href="../Activities/atividades.html">Activities</a>
-        <a href="../Competencias/competencias.html">Competencies</a>
-        <a href="../Storys/storys.html">Student Stories</a>
-        <a href="../Find_Activities/find_activities.html">Find Activities for You</a>
-      </nav>
-    </div>
-  </header>
+    <!-- Cabeçalho -->
+    <header class="header">
+        <div class="container header-content">
 
-  <main>
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="container hero-content">
-        <div class="hero-text">
-          <h1 id="hero-title">EUNICE<br>Activities<br>Portfolio</h1>
-          <p>
-            Explore a collection of completed activities, events
-            and experiences from across Europe.
-          </p>
+            <a href="index.html">
+                <img class="logo" src="../Imagens/EUNICE.png" alt="EUNICE">
+            </a>
+
+            <button type="button" class="menu-button" id="menu-button" onclick="abrirMenu()">
+                Menu
+            </button>
+
+            <nav class="home-nav" id="home-nav">
+                <a href="index.html" class="active">Home</a>
+                <a href="../Activities/atividades.html">Activities</a>
+                <a href="../Competencias/competencias.html">Competencies</a>
+                <a href="../Storys/storys.html">Student Stories</a>
+                <a href="../Find_Activities/find_activities.html">Find Activities for You</a>
+            </nav>
+
         </div>
+    </header>
 
-        <img class="hero-image" src="/Imagens/Ativade.homepage.jpg">
-      </div>
-    </section>
-    <section class="home-numbers" aria-labelledby="numbers-title">
-  <div class="container">
-    <h2 id="numbers-title">EUNICE in Numbers</h2>
+    <main>
 
-    <div class="numbers-row">
-      <div class="number-card number-yellow">
-        <strong>28</strong>
-        <p>Activities in the portfolio</p>
-      </div>
+        <!-- Apresentação -->
+        <section class="hero">
+            <div class="container hero-content">
 
-      <div class="number-card number-blue">
-        <strong>150,000+</strong>
-        <p>Students across the alliance</p>
-      </div>
+                <div class="hero-text">
+                    <h1>EUNICE<br>Activities<br>Portfolio</h1>
 
-      <div class="number-card number-pink">
-        <strong>10</strong>
-        <p>Countries represented</p>
-      </div>
-    </div>
-  </div>
-</section>
+                    <p>
+                        Explore a collection of completed activities, events
+                        and experiences from across Europe.
+                    </p>
+                </div>
 
-<section class="home-featured" aria-labelledby="featured-title">
-  <div class="container">
-    <div class="featured-heading">
-      <div>
-        <h2 id="featured-title">Featured Activities</h2>
-        <p>Discover some of the experiences shared by the EUNICE community.</p>
-      </div>
+                <img class="hero-image"
+                     src="../Imagens/Ativade.homepage.jpg"
+                     alt="EUNICE Activities">
 
-      <a class="home-link" href="../Activities/atividades.html">
-        Explore Activities
-      </a>
-    </div>
+            </div>
+        </section>
 
-    <div class="featured-cards">
-      <a class="featured-card" href="../Activities/activity.html?id=alliance-games">
-        <img src="../images/campus.webp" alt="" loading="lazy">
+        <div class="hero-line"></div>
 
-        <div class="card-content">
-          <span class="card-category">Sports &amp; Competition</span>
-          <h3>Alliance Games 2025</h3>
-          <p class="card-date">2025 · In person</p>
-          <p class="card-university">EUNICE partner university</p>
-          <ul class="card-tags">
-            <li class="tag-green">Teamworking</li>
-            <li class="tag-blue">Communication</li>
-            <li class="tag-pink">Self-management</li>
-          </ul>
+        <!-- EUNICE em números -->
+        <section class="home-numbers">
+            <div class="container">
+
+                <h2>EUNICE in Numbers</h2>
+
+                <div class="numbers-row">
+
+                    <div class="number-card number-yellow">
+                        <strong>28</strong>
+                        <p>Activities in the portfolio</p>
+                    </div>
+
+                    <div class="number-card number-blue">
+                        <strong>150,000+</strong>
+                        <p>Students across the alliance</p>
+                    </div>
+
+                    <div class="number-card number-pink">
+                        <strong>10</strong>
+                        <p>Countries represented</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Atividades em destaque -->
+        <section class="home-featured">
+            <div class="container">
+
+                <div class="featured-heading">
+
+                    <div>
+                        <h2>Featured Activities</h2>
+                        <p>
+                            Discover some of the experiences shared by
+                            the EUNICE community.
+                        </p>
+                    </div>
+
+                    <a class="home-link" href="../Activities/atividades.html">
+                        Explore Activities &rarr;
+                    </a>
+
+                </div>
+
+                <div class="featured-cards">
+
+                    <!-- Atividade 1 -->
+                    <a class="featured-card" href="../Activities/atividades.html">
+
+                        <img src="https://images.unsplash.com/photo-1600714480856-dc99b28892eb?auto=format&amp;fit=crop&amp;w=800&amp;q=85"
+                             alt="Alliance Games">
+
+                        <div class="card-content">
+
+                            <span class="card-category">
+                                Sports &amp; Competition
+                            </span>
+
+                            <h3>Alliance Games 2025</h3>
+
+                            <p class="card-date">2025 &middot; In person</p>
+
+                            <p class="card-university">
+                                EUNICE partner university
+                            </p>
+
+                            <ul class="card-tags">
+                                <li class="tag-green">Teamworking</li>
+                                <li class="tag-blue">Communication</li>
+                                <li class="tag-pink">Self-management</li>
+                            </ul>
+
+                        </div>
+                    </a>
+
+                    <!-- Atividade 2 -->
+                    <a class="featured-card" href="../Activities/atividades.html">
+
+                        <img src="https://images.unsplash.com/photo-1598801945504-5b879cad1804?auto=format&amp;fit=crop&amp;w=800&amp;q=85"
+                             alt="Music Concert">
+
+                        <div class="card-content">
+
+                            <span class="card-category">Music &amp; Media</span>
+
+                            <h3>EUNICE and Music Concert</h3>
+
+                            <p class="card-date">2025 &middot; In person</p>
+
+                            <p class="card-university">
+                                EUNICE partner university
+                            </p>
+
+                            <ul class="card-tags">
+                                <li class="tag-yellow">Cognitive flexibility</li>
+                                <li class="tag-green">Teamworking</li>
+                                <li class="tag-blue">Communication</li>
+                            </ul>
+
+                        </div>
+                    </a>
+
+                    <!-- Atividade 3 -->
+                    <a class="featured-card" href="../Activities/atividades.html">
+
+                        <img src="https://images.unsplash.com/photo-1681590749674-7361828f31f2?auto=format&amp;fit=crop&amp;w=800&amp;q=85"
+                             alt="Volunteering Camp">
+
+                        <div class="card-content">
+
+                            <span class="card-category">
+                                Volunteering &amp; Community
+                            </span>
+
+                            <h3>Volunteering Camp 2025</h3>
+
+                            <p class="card-date">2025 &middot; In person</p>
+
+                            <p class="card-university">
+                                EUNICE partner university
+                            </p>
+
+                            <ul class="card-tags">
+                                <li class="tag-lime">Global intercultural competency</li>
+                                <li class="tag-pink">Self-management</li>
+                                <li class="tag-green">Teamworking</li>
+                            </ul>
+
+                        </div>
+                    </a>
+
+                    <!-- Atividade 4 -->
+                    <a class="featured-card" href="../Activities/atividades.html">
+
+                        <img src="https://images.unsplash.com/photo-1600714480856-dc99b28892eb?auto=format&amp;fit=crop&amp;w=800&amp;q=85"
+                             alt="Palio">
+
+                        <div class="card-content">
+
+                            <span class="card-category">
+                                Sports &amp; Competition
+                            </span>
+
+                            <h3>Palio 2025</h3>
+
+                            <p class="card-date">2025 &middot; In person</p>
+
+                            <p class="card-university">
+                                EUNICE partner university
+                            </p>
+
+                            <ul class="card-tags">
+                                <li class="tag-green">Teamworking</li>
+                                <li class="tag-blue">Communication</li>
+                                <li class="tag-lime">Global intercultural competency</li>
+                            </ul>
+
+                        </div>
+                    </a>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="home-footer">
+        <div class="container">
+
+            <!-- Universidades parceiras -->
+            <div class="partner-logos">
+                <img src="https://robe-dahlia-53962856.figma.site/brand/eunice-partner-logos-official.png"
+                     alt="EUNICE partner universities">
+            </div>
+
+            <div class="footer-columns">
+
+                <!-- Logótipo -->
+                <a href="index.html">
+                    <img class="logo" src="../Imagens/EUNICE.png" alt="EUNICE">
+                </a>
+
+                <!-- Navegação -->
+                <nav class="footer-nav">
+
+                    <h2>Explore</h2>
+
+                    <a href="index.html">Home</a>
+                    <a href="../Activities/atividades.html">Activities</a>
+                    <a href="../Competencias/competencias.html">Competencies</a>
+                    <a href="../Storys/storys.html">Student Stories</a>
+                    <a href="../Find_Activities/find_activities.html">Find Activities for You</a>
+
+                </nav>
+
+                <!-- Financiamento e redes sociais -->
+                <div class="footer-funding">
+
+                    <div class="funding-title">
+
+                        <img src="https://flagcdn.com/w80/eu.png"
+                             width="64" height="42"
+                             alt="European Union">
+
+                        <div>
+                            <strong>Co-funded by the European Union</strong>
+                            <p>Erasmus+ European Universities Initiative</p>
+                        </div>
+
+                    </div>
+
+                    <div class="footer-social">
+
+                        <a class="home-link" href="https://eunice-university.eu/">
+                            eunice-university.eu
+                        </a>
+
+                        <a class="home-link" href="https://www.facebook.com/Eunice-European-University-101749955266529">
+                            Facebook
+                        </a>
+
+                        <a class="home-link" href="https://www.linkedin.com/company/74565706/">
+                            LinkedIn
+                        </a>
+
+                        <a class="home-link" href="https://www.youtube.com/channel/UCXmj6Fg2Nev0Y12MbtcvFqg">
+                            YouTube
+                        </a>
+
+                        <a class="home-link" href="https://www.instagram.com/eunice_uni_/">
+                            Instagram
+                        </a>
+
+                        <a class="home-link" href="https://eunice-university.eu/feed/rss/">
+                            RSS
+                        </a>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+
+                <small>&copy; 2026 EUNICE European University</small>
+
+                <a class="home-link" href="#topo"> Back to top</a>
+
+            </div>
         </div>
-      </a>
+    </footer>
 
-      <a class="featured-card" href="../Activities/activity.html?id=eunice-and-music-concert-2025">
-        <img src="../images/music.webp" alt="" loading="lazy">
-
-        <div class="card-content">
-          <span class="card-category">Music &amp; Media</span>
-          <h3>EUNICE and Music Concert</h3>
-          <p class="card-date">2025 · In person</p>
-          <p class="card-university">EUNICE partner university</p>
-          <ul class="card-tags">
-            <li class="tag-yellow">Cognitive flexibility</li>
-            <li class="tag-green">Teamworking</li>
-            <li class="tag-blue">Communication</li>
-          </ul>
-        </div>
-      </a>
-
-      <a class="featured-card" href="../Activities/activity.html?id=volunteering-camp">
-        <img src="../images/volunteering.webp" alt="" loading="lazy">
-
-        <div class="card-content">
-          <span class="card-category">Volunteering &amp; Community</span>
-          <h3>Volunteering Camp 2025</h3>
-          <p class="card-date">2025 · In person</p>
-          <p class="card-university">EUNICE partner university</p>
-          <ul class="card-tags">
-            <li class="tag-lime">Global intercultural competency</li>
-            <li class="tag-pink">Self-management</li>
-            <li class="tag-green">Teamworking</li>
-          </ul>
-        </div>
-      </a>
-
-      <a class="featured-card" href="../Activities/activity.html?id=palio-2025">
-        <img src="../images/campus.webp" alt="" loading="lazy">
-
-        <div class="card-content">
-          <span class="card-category">Sports &amp; Competition</span>
-          <h3>Palio 2025</h3>
-          <p class="card-date">2025 · In person</p>
-          <p class="card-university">EUNICE partner university</p>
-          <ul class="card-tags">
-            <li class="tag-green">Teamworking</li>
-            <li class="tag-blue">Communication</li>
-            <li class="tag-lime">Global intercultural competency</li>
-          </ul>
-        </div>
-      </a>
-    </div>
-  </div>
-</section>
-  </main>
-  <footer class="home-footer">
-  <div class="container">
-    <div class="partner-logos">
-      <img src="https://robe-dahlia-53962856.figma.site/brand/eunice-partner-logos-official.png"
-           alt="Logos of the EUNICE partner universities" loading="lazy">
-    </div>
-
-    <div class="footer-columns">
-      <a href="index.html">
-        <img class="logo" src="../Imagens/EUNICE.png" alt="EUNICE home">
-      </a>
-
-      <nav class="footer-nav" aria-label="Footer navigation">
-        <h2>Explore</h2>
-        <a href="index.html">Home</a>
-        <a href="../Activities/atividades.html">Activities</a>
-        <a href="../Competencias/competencias.html">Competencies</a>
-        <a href="../Storys/storys.html">Student Stories</a>
-        <a href="../Find_Activities/find_activities.html">Find Activities for You</a>
-      </nav>
-
-      <div class="footer-funding">
-        <div class="funding-title">
-          <img src="https://flagcdn.com/w80/eu.png" width="64" height="42"
-               alt="" loading="lazy">
-          <div>
-            <strong>Co-funded by the European Union</strong>
-            <p>Erasmus+ European Universities Initiative</p>
-          </div>
-        </div>
-
-        <div class="footer-social">
-          <a class="home-link" href="https://eunice-university.eu/">eunice-university.eu</a>
-          <a class="home-link" href="https://www.facebook.com/Eunice-European-University-101749955266529">Facebook</a>
-          <a class="home-link" href="https://www.linkedin.com/company/74565706/">LinkedIn</a>
-          <a class="home-link" href="https://www.youtube.com/channel/UCXmj6Fg2Nev0Y12MbtcvFqg">YouTube</a>
-          <a class="home-link" href="https://www.instagram.com/eunice_uni_/">Instagram</a>
-          <a class="home-link" href="https://eunice-university.eu/feed/rss/">RSS</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="footer-bottom">
-      <small>© 2026 EUNICE European University</small>
-      <a class="home-link" href="#topo">Back to top</a>
-    </div>
-  </div>
-</footer>
 </body>
 </html>

@@ -1,161 +1,235 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Activities | EUNICE Activities Portfolio</title>
-  <link rel="stylesheet" href="activitie.css">
-  <script src="activities.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Browse and filter the EUNICE activities portfolio by year and category.">
+    <title>Activities | EUNICE</title>
+    <link rel="stylesheet" href="activitie.css">
+    <script src="activities.js" defer></script>
 </head>
+
 <body id="topo">
-  <header class="header">
-    <div class="container header-content">
-      <a href="../Pagina_Inicial/index.html">
-        <img class="logo" src="../Imagens/EUNICE.png" alt="EUNICE home">
-      </a>
 
-      <button class="menu-button" id="menu-button" type="button"
-              aria-controls="main-nav" aria-expanded="false" hidden>
-        Menu
-      </button>
+    <!-- Cabeçalho -->
+    <header class="header">
+        <div class="container header-content">
+            <a href="../Pagina_Inicial/index.html">
+                <img class="logo" src="../Imagens/EUNICE.png" alt="EUNICE">
+            </a>
 
-      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
-        <a href="../Pagina_Inicial/index.html">Home</a>
-        <a href="atividades.html" aria-current="page">Activities</a>
-        <a href="../Competencias/competencias.html">Competencies</a>
-        <a href="../Storys/storys.html">Student Stories</a>
-        <a href="../Find_Activities/find_activities.html">Find Activities for You</a>
-      </nav>
-    </div>
-  </header>
+            <button type="button" class="menu-button" onclick="abrirMenu()">Menu</button>
 
-  <main class="container activities">
-    <h1>Activities</h1>
-
-    <section class="filter-panel" aria-label="Activity filters">
-      <div class="filter-top">
-        <div class="search">
-          <span class="search-icon" aria-hidden="true"></span>
-          <input id="search" type="search" placeholder="Search"
-                 aria-label="Search activities">
+            <nav class="main-nav" id="main-nav">
+                <a href="../Pagina_Inicial/index.html">Home</a>
+                <a href="atividades.html" class="active">Activities</a>
+                <a href="../Competencias/competencias.html">Competencies</a>
+                <a href="../Storys/storys.html">Student Stories</a>
+                <a href="../Find_Activities/find_activities.html">Find Activities for You</a>
+            </nav>
         </div>
+    </header>
 
-        <div class="filters" role="group" aria-label="Filter by year">
-          <button id="all-years" type="button" value="" aria-pressed="true">All years</button>
-          <button id="year-2023" type="button" value="2023" aria-pressed="false">2023</button>
-          <button id="year-2024" type="button" value="2024" aria-pressed="false">2024</button>
-          <button id="year-2025" type="button" value="2025" aria-pressed="false">2025</button>
-          <button id="year-2026" type="button" value="2026" aria-pressed="false">2026</button>
-        </div>
-      </div>
+    <!-- Conteúdo principal -->
+    <main class="container activities">
 
-      <h2 id="categories-title">Categories</h2>
+        <h1>Activities</h1>
 
-      <div class="filters" role="group" aria-labelledby="categories-title">
-        <button type="button" id="all-categories" aria-pressed="true">
-          All categories <span id="count-all" class="count"></span>
-        </button>
-        <button type="button" id="category-cultura" aria-pressed="false">
-          Culture &amp; Arts <span id="count-cultura" class="count"></span>
-        </button>
-        <button type="button" id="category-desporto" aria-pressed="false">
-          Sports &amp; Competition <span id="count-desporto" class="count"></span>
-        </button>
-        <button type="button" id="category-voluntariado" aria-pressed="false">
-          Volunteering &amp; Community <span id="count-voluntariado" class="count"></span>
-        </button>
-        <button type="button" id="category-musica" aria-pressed="false">
-          Music &amp; Media <span id="count-musica" class="count"></span>
-        </button>
-        <button type="button" id="category-jogos" aria-pressed="false">
-          Games &amp; Technology <span id="count-jogos" class="count"></span>
-        </button>
-        <button type="button" id="category-ciencia" aria-pressed="false">
-          Science &amp; Entrepreneurship <span id="count-ciencia" class="count"></span>
-        </button>
-      </div>
-    </section>
+        <!-- Pesquisa e filtros -->
+        <section class="filter-panel">
+            <div class="filter-top">
 
-    <section id="activity-detail" class="activity-detail"
-             aria-labelledby="detail-title" hidden>
-      <button id="close-detail" class="pill" type="button">Close details</button>
-      <h2 id="detail-title" tabindex="-1"></h2>
-      <p id="detail-meta"></p>
-      <p id="detail-description"></p>
-    </section>
+                <div class="search">
+                    <input type="search" id="search"
+                           placeholder="Search"
+                           aria-label="Search activities"
+                           oninput="reiniciarLista()">
+                </div>
 
-    <div class="results-bar">
-      <p id="results-count" role="status"></p>
+                <div class="filters">
+                    <button type="button" id="all-years" class="active"
+                            onclick="escolherAno(0)">All years</button>
+                    <button type="button" id="year-2023" onclick="escolherAno(2023)">2023</button>
+                    <button type="button" id="year-2024" onclick="escolherAno(2024)">2024</button>
+                    <button type="button" id="year-2025" onclick="escolherAno(2025)">2025</button>
+                    <button type="button" id="year-2026" onclick="escolherAno(2026)">2026</button>
+                </div>
 
-      <select id="sort" aria-label="Sort activities">
-        <option value="date">Date</option>
-        <option value="az">Alphabetical A–Z</option>
-        <option value="za">Alphabetical Z–A</option>
-      </select>
-    </div>
-
-    <noscript>
-      <p>Enable JavaScript to browse and filter the activities.</p>
-    </noscript>
-
-    <p id="empty" class="empty" hidden>No activities match your filters.</p>
-    <div id="cards" class="cards"></div>
-
-    <div class="load-more" id="load-more" hidden>
-      <p id="visible-count"></p>
-      <button id="show-more" class="pill" type="button" aria-controls="cards">
-        Show more
-      </button>
-    </div>
-  </main>
-
-  <footer class="footer">
-    <div class="container">
-      <div class="partner-logos">
-        <img src="https://robe-dahlia-53962856.figma.site/brand/eunice-partner-logos-official.png"
-             alt="Logos of the EUNICE partner universities" loading="lazy">
-      </div>
-
-      <div class="footer-columns">
-        <a href="../Pagina_Inicial/index.html">
-          <img class="logo" src="../Imagens/EUNICE.png" alt="EUNICE home">
-        </a>
-
-        <nav class="footer-nav" aria-label="Footer navigation">
-          <h2>Explore</h2>
-          <a href="../Pagina_Inicial/index.html">Home</a>
-          <a href="atividades.html" aria-current="page">Activities</a>
-          <a href="../Competencias/competencias.html">Competencies</a>
-          <a href="../Storys/storys.html">Student Stories</a>
-          <a href="../Find_Activities/find_activities.html">Find Activities for You</a>
-        </nav>
-
-        <div class="footer-funding">
-          <div class="funding-title">
-            <img src="https://flagcdn.com/w80/eu.png" width="64" height="42"
-                 alt="" loading="lazy">
-            <div>
-              <strong>Co-funded by the European Union</strong>
-              <p>Erasmus+ European Universities Initiative</p>
             </div>
-          </div>
 
-          <div class="footer-social">
-            <a class="pill" href="https://eunice-university.eu/">eunice-university.eu</a>
-            <a class="pill" href="https://www.facebook.com/Eunice-European-University-101749955266529">Facebook</a>
-            <a class="pill" href="https://www.linkedin.com/company/74565706/">LinkedIn</a>
-            <a class="pill" href="https://www.youtube.com/channel/UCXmj6Fg2Nev0Y12MbtcvFqg">YouTube</a>
-            <a class="pill" href="https://www.instagram.com/eunice_uni_/">Instagram</a>
-            <a class="pill" href="https://eunice-university.eu/feed/rss/">RSS</a>
-          </div>
+            <h2>Categories</h2>
+
+            <div class="filters">
+
+                <button type="button" id="all-categories" class="active"
+                        onclick="escolherCategoria('')">
+                    All categories
+                    <span id="count-all" class="count"></span>
+                </button>
+
+                <button type="button" id="category-cultura"
+                        onclick="escolherCategoria('cultura')">
+                    Culture &amp; Arts
+                    <span id="count-cultura" class="count"></span>
+                </button>
+
+                <button type="button" id="category-desporto"
+                        onclick="escolherCategoria('desporto')">
+                    Sports &amp; Competition
+                    <span id="count-desporto" class="count"></span>
+                </button>
+
+                <button type="button" id="category-voluntariado"
+                        onclick="escolherCategoria('voluntariado')">
+                    Volunteering &amp; Community
+                    <span id="count-voluntariado" class="count"></span>
+                </button>
+
+                <button type="button" id="category-musica"
+                        onclick="escolherCategoria('musica')">
+                    Music &amp; Media
+                    <span id="count-musica" class="count"></span>
+                </button>
+
+                <button type="button" id="category-jogos"
+                        onclick="escolherCategoria('jogos')">
+                    Games &amp; Technology
+                    <span id="count-jogos" class="count"></span>
+                </button>
+
+                <button type="button" id="category-ciencia"
+                        onclick="escolherCategoria('ciencia')">
+                    Science &amp; Entrepreneurship
+                    <span id="count-ciencia" class="count"></span>
+                </button>
+
+            </div>
+        </section>
+
+        <!-- Resultados e ordenação -->
+        <div class="results-bar">
+            <p id="results-count"></p>
+
+            <select id="sort" aria-label="Sort activities" onchange="reiniciarLista()">
+                <option value="date">Date</option>
+                <option value="az">Alphabetical A-Z</option>
+                <option value="za">Alphabetical Z-A</option>
+            </select>
         </div>
-      </div>
 
-      <div class="footer-bottom">
-        <small>© 2026 EUNICE European University</small>
-        <a class="pill" href="#topo">↑&nbsp; Back to top</a>
-      </div>
+        <p id="empty" class="empty" style="display: none;">
+            No activities match your filters.
+        </p>
+
+        <!-- Cartões das atividades -->
+        <div id="cards" class="cards"></div>
+
+        <div id="load-more" class="load-more">
+            <p id="visible-count"></p>
+
+            <button type="button" class="pill" onclick="mostrarMais()">
+                Show more
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Popup da atividade -->
+    <div id="activity-detail" class="popup"
+         style="display: none;"
+         onclick="clicarFundo(event)"
+         onkeydown="teclaPopup(event)">
+
+        <section class="popup-content" role="dialog"
+                 aria-modal="true" aria-labelledby="detail-title">
+
+            <button type="button" id="close-detail" class="popup-close"
+                    onclick="fecharDetalhes()"
+                    aria-label="Close details">
+                &times;
+            </button>
+
+            <!-- Fotografia (src provisório, o JavaScript troca-o) -->
+            <img id="detail-photo" class="popup-photo" alt=""
+                 src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
+
+            <!-- Informação da atividade -->
+            <div class="popup-info">
+
+                <p id="detail-category" class="card-category"></p>
+
+                <h2 id="detail-title">Activity details</h2>
+
+                <p id="detail-meta"></p>
+
+                <p id="detail-description"></p>
+
+                <h3>Competencies</h3>
+
+                <ul id="detail-tags" class="card-tags"></ul>
+
+            </div>
+
+        </section>
+
     </div>
-  </footer>
+
+    <!-- Rodapé -->
+    <footer class="footer">
+        <div class="container">
+
+            <div class="partner-logos">
+                <img src="https://robe-dahlia-53962856.figma.site/brand/eunice-partner-logos-official.png"
+                     alt="EUNICE partner universities">
+            </div>
+
+            <div class="footer-columns">
+
+                <a href="../Pagina_Inicial/index.html">
+                    <img class="logo" src="../Imagens/EUNICE.png" alt="EUNICE">
+                </a>
+
+                <nav class="footer-nav">
+                    <h2>Explore</h2>
+
+                    <a href="../Pagina_Inicial/index.html">Home</a>
+                    <a href="atividades.html">Activities</a>
+                    <a href="../Competencias/competencias.html">Competencies</a>
+                    <a href="../Storys/storys.html">Student Stories</a>
+                    <a href="../Find_Activities/find_activities.html">Find Activities for You</a>
+                </nav>
+
+                <div class="footer-funding">
+
+                    <div class="funding-title">
+                        <img src="https://flagcdn.com/w80/eu.png"
+                             width="64" height="42" alt="European Union">
+
+                        <div>
+                            <strong>Co-funded by the European Union</strong>
+                            <p>Erasmus+ European Universities Initiative</p>
+                        </div>
+                    </div>
+
+                    <div class="footer-social">
+                        <a class="pill" href="https://eunice-university.eu/">eunice-university.eu</a>
+                        <a class="pill" href="https://www.facebook.com/Eunice-European-University-101749955266529">Facebook</a>
+                        <a class="pill" href="https://www.linkedin.com/company/74565706/">LinkedIn</a>
+                        <a class="pill" href="https://www.youtube.com/channel/UCXmj6Fg2Nev0Y12MbtcvFqg">YouTube</a>
+                        <a class="pill" href="https://www.instagram.com/eunice_uni_/">Instagram</a>
+                        <a class="pill" href="https://eunice-university.eu/feed/rss/">RSS</a>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <small>&copy; 2026 EUNICE European University</small>
+                <a class="pill" href="#topo"> Back to top</a>
+            </div>
+
+        </div>
+    </footer>
+
 </body>
 </html>
