@@ -644,3 +644,16 @@ body {
         gap: 15px;
     }
 }
+
+/* Botões da galeria de fotos */
+.botoes-fotos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.botoes-fotos .pill {
+    padding: 8px 12px;
+    font-size: 14px;
+}

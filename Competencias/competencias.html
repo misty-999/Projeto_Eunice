@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Competencies | EUNICE</title>
+    <link rel="stylesheet" href="../Activities/activitie.css">
+    <link rel="stylesheet" href="competencias.css">
+    <script src="../Imagens/fotos-atividades.js" defer></script>
+    <script src="../Dados/atividades.js" defer></script>
+    <script src="competencias.js" defer></script>
+</head>
+<body id="topo">
+    <header class="header">
+        <div class="container header-content">
+
+            <a href="../Pagina_Inicial/index.html">
+                <img class="logo" src="../Imagens/EUNICE.png" alt="EUNICE">
+            </a>
+
+            <button type="button" class="menu-button" onclick="abrirMenu()">
+                Menu
+            </button>
+
+            <nav class="main-nav" id="main-nav">
+                <a href="../Pagina_Inicial/index.html">Home</a>
+                <a href="../Activities/atividades.html">Activities</a>
+                <a href="competencias.html" class="active" aria-current="page">Competencies</a>
+                <a href="../Storys/storys.html">Student Stories</a>
+                <a href="../Find_Activities/find_activities.html">Find Activities for You</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main class="container activities competencias-pagina">
+        <h1>Competencies</h1>
+        <p class="introducao">Choose a competency to explore the related EUNICE activities.</p>
+
+        <section class="filter-panel" aria-labelledby="titulo-filtros">
+            <h2 id="titulo-filtros">Choose a competency</h2>
+            <div class="filters" id="filtros"></div>
+        </section>
+
+        <section aria-labelledby="titulo-resultados">
+            <div class="resumo" aria-live="polite">
+                <h2 id="titulo-resultados">All activities</h2>
+                <span id="total-resultados"></span>
+            </div>
+
+            <p id="sem-resultados" style="display: none;">No activities are currently tagged with this competency.</p>
+            <div class="cards" id="cartoes"></div>
+
+            <div class="load-more">
+                <p id="quantidade-visivel" aria-live="polite"></p>
+                <button class="pill" type="button" id="mostrar-mais" onclick="mostrarMais()">Show more</button>
+            </div>
+        </section>
+        <noscript><p>Enable JavaScript to view and filter the activities.</p></noscript>
+    </main>
+
+    <footer class="footer">
+
+        <div class="container">
+
+            <div class="partner-logos">
+
+                <a href="https://eunice-university.eu/">EUNICE partner universities</a>
+
+            </div>
+
+            <div class="footer-columns">
+
+                <a href="../Pagina_Inicial/index.html">
+                    <img class="logo" src="../Imagens/EUNICE.png" alt="EUNICE">
+                </a>
+
+                <nav class="footer-nav">
+
+                    <h2>Explore</h2>
+
+                    <a href="../Pagina_Inicial/index.html">Home</a>
+                    <a href="../Activities/atividades.html">Activities</a>
+                    <a href="competencias.html">Competencies</a>
+                    <a href="../Storys/storys.html">Student Stories</a>
+                    <a href="../Find_Activities/find_activities.html">Find Activities for You</a>
+
+                </nav>
+
+                <div class="footer-funding">
+
+                    <div class="funding-title">
+
+                        <img src="https://flagcdn.com/w80/eu.png"
+                             width="64" height="42"
+                             alt="European Union">
+
+                        <div>
+                            <strong>Co-funded by the European Union</strong>
+                            <p>Erasmus+ European Universities Initiative</p>
+                        </div>
+
+                    </div>
+
+                    <div class="footer-social">
+
+                        <a class="pill" href="https://eunice-university.eu/">
+                            eunice-university.eu
+                        </a>
+
+                        <a class="pill" href="https://www.facebook.com/Eunice-European-University-101749955266529">
+                            Facebook
+                        </a>
+
+                        <a class="pill" href="https://www.linkedin.com/company/74565706/">
+                            LinkedIn
+                        </a>
+
+                        <a class="pill" href="https://www.youtube.com/channel/UCXmj6Fg2Nev0Y12MbtcvFqg">
+                            YouTube
+                        </a>
+
+                        <a class="pill" href="https://www.instagram.com/eunice_uni_/">
+                            Instagram
+                        </a>
+
+                        <a class="pill" href="https://eunice-university.eu/feed/rss/">
+                            RSS
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+
+                <small>&copy; 2026 EUNICE European University</small>
+
+                <a class="pill" href="#topo">
+                    Back to top
+                </a>
+
+            </div>
+
+        </div>
+
+    </footer>
+</body>
+</html>

@@ -1,0 +1,78 @@
+/* Os cartões, o menu e o rodapé usam os estilos de Activities. */
+
+.competencias-pagina .introducao {
+    color: #606174;
+    font-size: 22px;
+    margin: 0 0 34px;
+}
+
+.competencias-pagina .filter-panel h2 {
+    margin: 0 0 16px;
+}
+
+.competencias-pagina .filters button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-align: left;
+}
+
+.ponto-competencia {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    border: 1px solid #b9bbca;
+    border-radius: 50%;
+}
+
+.resumo {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: 44px 0 36px;
+}
+
+.resumo h2 {
+    margin: 0;
+    font-size: 38px;
+}
+
+#total-resultados {
+    padding: 7px 14px;
+    border: 1px solid #dedfe4;
+    border-radius: 20px;
+    background-color: white;
+    font-weight: bold;
+}
+
+.competencias-pagina .activity-card {
+    cursor: default;
+}
+
+.competencias-pagina .card-content h3 {
+    margin: 16px 0;
+    font-size: 28px;
+    font-weight: normal;
+}
+
+/* A ligação para o topo faz parte do rodapé. */
+.footer-bottom {
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.footer-bottom .pill {
+    margin-left: auto;
+}
+
+@media (max-width: 560px) {
+    .competencias-pagina .introducao {
+        font-size: 18px;
+    }
+
+    .resumo h2 {
+        font-size: 29px;
+    }
+}
